@@ -1,0 +1,11 @@
+label_id,clip,frame,track_id,label,qc_code,severity,rule_id,ambiguous_pending,note
+H01,clip_092,0,0,lane,,,,no,"vạch vàng kép bên trái làn ego: L1/solid/yellow/double đúng; polyline nằm trên vạch (kiểm thêm f12, f22)"
+H02,clip_092,25,1,lane,QCV-24,chính,R-TRK-4,no,"track mở muộn: vạch trắng mép đảo phân cách đã dài ~200 px ở f23 (thấy từ ~f20) nhưng track #1 bắt đầu f25 → mở từ frame đầu tiên vạch dài ≥ 30 px"
+H03,clip_092,37,1,lane,,,,no,"nằm đúng vạch trắng liền dọc lan can dải phân cách; L1/solid/white/single đúng"
+H04,clip_092,22,2,lane,,,,no,"vạch đứt trắng bên phải làn ego: R1/dashed/white/single đúng, polyline khớp vạch"
+H05,clip_092,43,2,lane,QCV-24,chính,R-TRK-3,no,"track kết thúc sớm ở f43 trong khi vẫn thấy 1 đoạn vạch đứt R1 ở f44–f49 (vd. quanh (660;670) f44, (720;705) f49), phần còn lại bị xe máy che → giữ track, bật occluded=1"
+H06,clip_092,25,3,road_curb,,,,no,"bám đúng mép bó vỉa vỉa hè phải; kiểm thêm f0, f49 đều khớp"
+H07,clip_092,0,4,traffic_sign,,,,no,"biển cấm đi ngược chiều: prohibitory đúng; hộp 12×12 px ôm sát biển, đạt ngưỡng 12 px của R-TRK-4 ngay từ f0"
+H08,clip_092,1,5,traffic_sign,,,,no,"biển xanh tròn mũi tên: mandatory đúng; f0 cạnh ngắn ~11 px < 12 nên mở track từ f1 là đúng R-TRK-4"
+H09,clip_092,46,6,traffic_light,QCV-24,chính,R-TRK-4,no,"track mở muộn: bóng đỏ rộng 6 px không đổi từ f41 đến f49 (bằng f46, khi hộp 13×24 px); ở f45 đèn đỏ rõ cùng kích thước → mở track từ ~f41, chậm nhất f45. color=red đúng"
+H10,clip_092,49,7,drivable,,,R-AMB-3,yes,"direct phủ từ L1 tới bó vỉa phải, gồm cả làn bên phải vạch R1 (#2); bản overlap clip_086 của Đạt/Hưng tách direct (làn ego) + alternative (làn cùng chiều) → chờ CR chốt quy ước direct/alternative"
