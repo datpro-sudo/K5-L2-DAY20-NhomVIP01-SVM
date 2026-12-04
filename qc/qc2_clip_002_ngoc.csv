@@ -1,0 +1,11 @@
+label_id,clip,frame,track_id,label,qc_code,severity,rule_id,ambiguous_pending,note
+N01,clip_002,0,5,traffic_light,TODO-DAY11,TODO,R-LIGHT-1,no,"color=unknown nhưng đèn sáng đỏ rõ (mũi tên trái đỏ + số đếm 60); đỏ liên tục f0–f36 → cần color=red cả track"
+N02,clip_002,0,6,traffic_light,TODO-DAY11,TODO,R-LIGHT-1,no,"color=unknown nhưng đèn đang đỏ ở f0–f3"
+N03,clip_002,9,6,traffic_light,TODO-DAY11,TODO,R-LIGHT-1,no,"color=unknown nhưng đèn xanh rõ ở f6–f15 → đổi red→green tại frame đầu pha xanh"
+N04,clip_002,20,6,traffic_light,QCV-24,chính,R-TRK-3,no,"đèn chính ra khỏi khung từ ~f18 nhưng box vẫn giữ tới f21 (chỉ còn bóng phụ ở mép) → bật outside ở frame đầu tiên biến mất"
+N05,clip_002,0,4,lane,TODO-DAY11,TODO,TODO-RULE,no,"vạch nằm bên PHẢI xe ego nhưng position=L1 (trùng L1 của lane #1 bên trái) → R1; guideline v0 chưa có rule cho lane.position"
+N06,clip_002,20,1,lane,,,,no,"vạch đứt trắng bên trái làn ego: L1/dashed/white/single đúng"
+N07,clip_002,10,0,road_curb,,,,no,"nằm đúng mép bó vỉa dải phân cách; kiểm thêm f5/f15/f21 đều khớp"
+N08,clip_002,20,2,drivable,QCV-23,nhẹ,R-TRK-1,no,"nhảy 38.7 px f19→f20: vẽ lại polygon mỗi frame (13→11 đỉnh) thay vì nội suy"
+N09,clip_002,17,3,drivable,QCV-23,nhẹ,R-TRK-1,no,"nhảy 33.8 px f16→f17: vẽ lại polygon (10→8 đỉnh)"
+N10,clip_002,45,3,drivable,,,,no,"bao đúng làn ego phía trước, không lấn xe"
