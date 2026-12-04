@@ -1,0 +1,11 @@
+label_id,clip,frame,track_id,label,qc_code,severity,rule_id,ambiguous_pending,note
+B01,clip_421,0,0,traffic_sign,,,,no,"bien hieu lenh mui ten xanh le phai: mandatory dung, hop 34x30 px (>=12 px) om sat bien"
+B02,clip_421,49,0,traffic_sign,,,,no,"track #0 giu nguyen ID toi f49, hop 34x30 px khop vi tri bien, 0 nhay (QCV-23=0)"
+B03,clip_421,0,1,traffic_sign,,,,no,"cum 3 tam bien chi dan xanh tren cau vuot: information dung, hop 236x106 px om sat cum (luu y R-AMB-1 gop 1 box)"
+B04,clip_421,25,1,traffic_sign,,,,no,"track #1 on dinh o giua clip f25, hop 236x106 px khop khung bien, khong tach ID"
+B05,clip_421,0,2,traffic_sign,,,,no,"bien cam vien do le phai (ngay tren #0): prohibitory dung, hop 29x26 px (>=12 px) om sat bien"
+B06,clip_421,49,2,traffic_sign,,,,no,"track #2 giu 1 ID suot f0-f49, hop 29x26 px khop bien o cuoi clip, 0 QCV"
+B07,clip_421,0,3,road_curb,,,,no,"bo via do-trang ben trai: polyline 8 diem bam sat mep bo via, dung truoc xe may che khuat"
+B08,clip_421,25,3,road_curb,,,,no,"track #3 bam sat mep bo via o f25, giu 1 ID va do muot 0 QCV-23"
+B09,clip_421,0,4,drivable,,,,no,"mat duong nhua chinh truoc xe ego: area_type=direct dung, polygon 15 diem gio han giua xe may trai va o to phai (R-AMB-3)"
+B10,clip_421,49,4,drivable,,,,no,"track #4 giu on dinh toi f49 (xe dung den do/ket xe), khong lech ranh gioi mat duong, 0 QCV"
