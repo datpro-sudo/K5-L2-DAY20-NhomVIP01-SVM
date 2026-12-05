@@ -1,10 +1,12 @@
-# Báo cáo đồng thuận (IAA) · v0 (chạy lại kèm --v1 sau Task 6)
+# Báo cáo đồng thuận (IAA) · v0 và v1
+
+## IAA v0
 
 - File: VIP01_clip_086_dat.xml, VIP01_clip_086_hung.xml, VIP01_clip_086_ngoc.xml
 - Frame dùng: tất cả 50
 - Ghép box/polygon khi IoU ≥ 0,50; polyline khi lệch ≤ 20 px
 
-## dat ↔ hung
+### dat ↔ hung
 
 | Lớp | Kiểu | TP | FP | FN | Precision | Recall | F1 | Lệch TB (px) | ≤ 5 px |
 |---|---|---|---|---|---|---|---|---|---|
@@ -24,7 +26,7 @@ F1 gộp (micro): **0,84**
 
 ID switch: **0** trên 234 track-frame đã khớp → **0,00 / 100 track-frame**
 
-## dat ↔ ngoc
+### dat ↔ ngoc
 
 | Lớp | Kiểu | TP | FP | FN | Precision | Recall | F1 | Lệch TB (px) | ≤ 5 px |
 |---|---|---|---|---|---|---|---|---|---|
@@ -44,7 +46,7 @@ F1 gộp (micro): **0,51**
 
 ID switch: **0** trên 130 track-frame đã khớp → **0,00 / 100 track-frame**
 
-## hung ↔ ngoc
+### hung ↔ ngoc
 
 | Lớp | Kiểu | TP | FP | FN | Precision | Recall | F1 | Lệch TB (px) | ≤ 5 px |
 |---|---|---|---|---|---|---|---|---|---|
@@ -64,7 +66,7 @@ F1 gộp (micro): **0,64**
 
 ID switch: **0** trên 181 track-frame đã khớp → **0,00 / 100 track-frame**
 
-## Krippendorff α (nominal, gộp mọi annotator)
+### Krippendorff α (nominal, gộp mọi annotator)
 
 | Thuộc tính | Số đơn vị | Số annotator | % thô | α | CI 95% (bootstrap, seed 20) | Đọc |
 |---|---|---|---|---|---|---|
@@ -76,7 +78,7 @@ ID switch: **0** trên 181 track-frame đã khớp → **0,00 / 100 track-frame*
 α có thể thấp dù % thô cao khi một giá trị áp đảo (vd. phần lớn đèn đỏ).
 CI bootstrap lấy mẫu lại theo track-frame trong clip này. Các frame liền nhau có thể phụ thuộc nhau.
 
-## Flicker (thuộc tính đổi giữa frame liền kề mà không phải đổi thật)
+### Flicker (thuộc tính đổi giữa frame liền kề mà không phải đổi thật)
 
 | Annotator | Flicker | Track-frame | Track có flicker |
 |---|---|---|---|
@@ -85,6 +87,106 @@ CI bootstrap lấy mẫu lại theo track-frame trong clip này. Các frame li�
 | ngoc | 0 | 263 | — |
 
 Đổi thật được ước lượng bằng cách bỏ đoạn ngắn hơn `--min-run` frame; nếu có file `--real-changes`, dùng file đó.
+
+### Tệp đầu vào (SHA-256)
+
+- `VIP01_clip_086_dat.xml` · `0a70792a4a28522ab92e094d0901a22d09c47fb24681500edb51d4a97e29942f`
+- `VIP01_clip_086_hung.xml` · `6d99742e57610daa4f3a75ce183ca5fc9659c20afaf28d6f541909996a921e59`
+- `VIP01_clip_086_ngoc.xml` · `b407127d9ac1dfb3da5558580c0b3f17690150ddde824d76003463ba93337db2`
+
+## IAA v1
+
+- File: VIP01_clip_086_dat.xml, VIP01_clip_086_hung.xml, VIP01_clip_086_ngoc.xml
+- Frame dùng: tất cả 50
+- Ghép box/polygon khi IoU ≥ 0,50; polyline khi lệch ≤ 20 px
+
+### dat ↔ hung
+
+| Lớp | Kiểu | TP | FP | FN | Precision | Recall | F1 | Lệch TB (px) | ≤ 5 px |
+|---|---|---|---|---|---|---|---|---|---|
+| drivable | polygon | 98 | 2 | 2 | 0,98 | 0,98 | 0,98 | — | — |
+| lane | polyline | 86 | 0 | 14 | 1,00 | 0,86 | 0,92 | 4,7 | 0,64 |
+| road_curb | polyline | 90 | 0 | 0 | 1,00 | 1,00 | 1,00 | 5,4 | 0,60 |
+| traffic_sign | rectangle | 24 | 5 | 0 | 0,83 | 1,00 | 0,91 | — | — |
+
+F1 gộp (micro): **0,96**
+
+| Thuộc tính | Số cặp | Kappa | Đọc |
+|---|---|---|---|
+| traffic_light.color | 0 | — | không xác định (không có cặp hoặc mọi cặp cùng một giá trị) |
+| lane.style | 86 | 1,00 | tốt (≥ 0,8) |
+| lane.color | 86 | 1,00 | tốt (≥ 0,8) |
+| traffic_sign.group | 24 | — | không xác định (không có cặp hoặc mọi cặp cùng một giá trị) |
+
+ID switch: **0** trên 298 track-frame đã khớp → **0,00 / 100 track-frame**
+
+### dat ↔ ngoc
+
+| Lớp | Kiểu | TP | FP | FN | Precision | Recall | F1 | Lệch TB (px) | ≤ 5 px |
+|---|---|---|---|---|---|---|---|---|---|
+| drivable | polygon | 98 | 2 | 2 | 0,98 | 0,98 | 0,98 | — | — |
+| lane | polyline | 79 | 4 | 21 | 0,95 | 0,79 | 0,86 | 7,7 | 0,35 |
+| road_curb | polyline | 67 | 23 | 23 | 0,74 | 0,74 | 0,74 | 8,7 | 0,24 |
+| traffic_sign | rectangle | 24 | 17 | 0 | 0,59 | 1,00 | 0,74 | — | — |
+
+F1 gộp (micro): **0,85**
+
+| Thuộc tính | Số cặp | Kappa | Đọc |
+|---|---|---|---|
+| traffic_light.color | 0 | — | không xác định (không có cặp hoặc mọi cặp cùng một giá trị) |
+| lane.style | 79 | 1,00 | tốt (≥ 0,8) |
+| lane.color | 79 | 1,00 | tốt (≥ 0,8) |
+| traffic_sign.group | 24 | — | không xác định (không có cặp hoặc mọi cặp cùng một giá trị) |
+
+ID switch: **0** trên 268 track-frame đã khớp → **0,00 / 100 track-frame**
+
+### hung ↔ ngoc
+
+| Lớp | Kiểu | TP | FP | FN | Precision | Recall | F1 | Lệch TB (px) | ≤ 5 px |
+|---|---|---|---|---|---|---|---|---|---|
+| drivable | polygon | 100 | 0 | 0 | 1,00 | 1,00 | 1,00 | — | — |
+| lane | polyline | 81 | 2 | 5 | 0,98 | 0,94 | 0,96 | 5,1 | 0,62 |
+| road_curb | polyline | 68 | 22 | 22 | 0,76 | 0,76 | 0,76 | 10,6 | 0,00 |
+| traffic_sign | rectangle | 29 | 12 | 0 | 0,71 | 1,00 | 0,83 | — | — |
+
+F1 gộp (micro): **0,90**
+
+| Thuộc tính | Số cặp | Kappa | Đọc |
+|---|---|---|---|
+| traffic_light.color | 0 | — | không xác định (không có cặp hoặc mọi cặp cùng một giá trị) |
+| lane.style | 81 | 1,00 | tốt (≥ 0,8) |
+| lane.color | 81 | 1,00 | tốt (≥ 0,8) |
+| traffic_sign.group | 29 | — | không xác định (không có cặp hoặc mọi cặp cùng một giá trị) |
+
+ID switch: **0** trên 278 track-frame đã khớp → **0,00 / 100 track-frame**
+
+### Krippendorff α (nominal, gộp mọi annotator)
+
+| Thuộc tính | Số đơn vị | Số annotator | % thô | α | CI 95% (bootstrap, seed 20) | Đọc |
+|---|---|---|---|---|---|---|
+| traffic_light.color | 0 | 3 | — | — | — | không xác định (thiếu dữ liệu hoặc mọi người cùng một giá trị) |
+| lane.style | 86 | 3 | 100,0% | 1,000 | [1,000; 1,000] | tin dùng (≥ 0,800) |
+| lane.color | 86 | 3 | 100,0% | 1,000 | [1,000; 1,000] | tin dùng (≥ 0,800) |
+| traffic_sign.group | 29 | 3 | 100,0% | — | — | không xác định (thiếu dữ liệu hoặc mọi người cùng một giá trị) |
+
+α có thể thấp dù % thô cao khi một giá trị áp đảo (vd. phần lớn đèn đỏ).
+CI bootstrap lấy mẫu lại theo track-frame trong clip này. Các frame liền nhau có thể phụ thuộc nhau.
+
+### Flicker (thuộc tính đổi giữa frame liền kề mà không phải đổi thật)
+
+| Annotator | Flicker | Track-frame | Track có flicker |
+|---|---|---|---|
+| dat | 0 | 314 | — |
+| hung | 0 | 305 | — |
+| ngoc | 0 | 314 | — |
+
+Đổi thật được ước lượng bằng cách bỏ đoạn ngắn hơn `--min-run` frame; nếu có file `--real-changes`, dùng file đó.
+
+### Tệp đầu vào (SHA-256)
+
+- `VIP01_clip_086_dat.xml` · `c54718b7374803c1ec8b3beeaf728712c88d3e99a1aa1b2b88628e040c5989ad`
+- `VIP01_clip_086_hung.xml` · `8860c4b9f5d7705c6f06e36adc1a94bca4583ffc0e7a1988459753b85f155c63`
+- `VIP01_clip_086_ngoc.xml` · `5a46c9284736c5c5e9f06107b17e4c21fd70ad78a79f9714378d86814878f021`
 
 ## Phân tích bất đồng
 
