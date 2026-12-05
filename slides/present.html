@@ -42,32 +42,32 @@
 <!-- ===== Slide 1: clip và pre-label ===== -->
 <section class="slide">
   <div class="kicker">1 / 5 · Clip &amp; pre-label</div>
-  <h1>7 clip bắt buộc · pre-label accept … % / edit … % / delete … %</h1>
+  <h1>7 clip bắt buộc · pre-label accept 0 % / edit 0 % / delete 100 %</h1>
   <div class="cols">
     <div class="box">
-      <h2>Clip được phân (session.md, session_tag <code>…</code>)</h2>
+      <h2>Clip được phân (session.md, session_tag <code>b89154a4</code>)</h2>
       <table>
         <tr><th>Vai</th><th>Clip</th><th>Người gán</th></tr>
-        <tr><td>Overlap</td><td>…</td><td>dat · hung · ngoc</td></tr>
-        <tr><td>Riêng 1</td><td>…</td><td>dat</td></tr>
-        <tr><td>Riêng 2</td><td>…</td><td>hung</td></tr>
-        <tr><td>Riêng 3</td><td>…</td><td>ngoc</td></tr>
-        <tr><td>Riêng 4 (pre-label)</td><td>…</td><td>binh</td></tr>
-        <tr><td>Riêng 5</td><td>…</td><td>binh</td></tr>
-        <tr><td>Riêng 6</td><td>…</td><td>long</td></tr>
+        <tr><td>Overlap</td><td>clip_086</td><td>dat · hung · ngoc</td></tr>
+        <tr><td>Riêng 1</td><td>clip_002</td><td>dat</td></tr>
+        <tr><td>Riêng 2</td><td>clip_084</td><td>hung</td></tr>
+        <tr><td>Riêng 3</td><td>clip_092</td><td>ngoc</td></tr>
+        <tr><td>Riêng 4 (pre-label)</td><td>clip_198</td><td>binh</td></tr>
+        <tr><td>Riêng 5</td><td>clip_226</td><td>binh</td></tr>
+        <tr><td>Riêng 6</td><td>clip_421</td><td>long</td></tr>
       </table>
-      <p style="margin-top:8px">10 s · 5 fps · 50 frame/clip · 1280 px · Road v2.0, … lớp dùng</p>
+      <p style="margin-top:8px">10 s · 5 fps · 50 frame/clip · 1280 px · Road v2.0, 5 lớp dùng (lane, road_curb, drivable, traffic_light, traffic_sign)</p>
     </div>
     <div class="box">
-      <h2>Pre-label (prelabel_report.md) · nguồn: …</h2>
+      <h2>Pre-label (prelabel_report.md) · nguồn: YOLOE-26s-seg trên clip_198</h2>
       <table>
         <tr><th>Kết quả</th><th class="num">Số track</th><th class="num">Tỉ lệ</th></tr>
-        <tr><td>Accept</td><td class="num">…</td><td class="num">… %</td></tr>
-        <tr><td>Edit</td><td class="num">…</td><td class="num">… %</td></tr>
-        <tr><td>Delete</td><td class="num">…</td><td class="num">… %</td></tr>
-        <tr><td>Missed (thêm)</td><td class="num">…</td><td class="num">—</td></tr>
+        <tr><td>Accept</td><td class="num">0</td><td class="num">0 %</td></tr>
+        <tr><td>Edit</td><td class="num">0</td><td class="num">0 %</td></tr>
+        <tr><td>Delete</td><td class="num">2</td><td class="num">100 %</td></tr>
+        <tr><td>Missed (thêm)</td><td class="num">9</td><td class="num">—</td></tr>
       </table>
-      <p style="margin-top:8px">Review … track đầu (ID … – …). Missed nổi bật: …</p>
+      <p style="margin-top:8px">Review 2/2 track (ID 0 – 1): cả 2 nhận nhầm bảng hiệu cửa hàng thành traffic_sign. Missed nổi bật: road_curb #1 f0–f49, drivable #5 f0–f49, traffic_sign #0 f0–f48.</p>
     </div>
   </div>
   <div class="footer"><span>Nhóm VIP01 · Day 20 Road/SVM</span><span>Nguồn: session.md, prelabel_report.md</span></div>
@@ -81,7 +81,7 @@
     <div class="box">
       <h2>Quy trình</h2>
       <ul>
-        <li>Guideline v0: … quy tắc, … lớp</li>
+        <li>Guideline v0: 5 quy tắc bắt buộc + 3 ca mơ hồ (8 Rule ID), 5 lớp</li>
         <li>Pre-label review trên Riêng 4</li>
         <li>Gán độc lập v0 (3 annotator, 50 frame)</li>
         <li>IAA v0 → triage → … CR gửi, … CR duyệt</li>
@@ -97,7 +97,7 @@
         <tr><td>Đạt</td><td>Overlap + Riêng 1</td><td>Overlap v1 · QC Riêng 2</td></tr>
         <tr><td>Hưng</td><td>Overlap + Riêng 2</td><td>Overlap v1 · QC Riêng 3</td></tr>
         <tr><td>Ngọc</td><td>Overlap + Riêng 3</td><td>Overlap v1 · QC Riêng 1 · slide</td></tr>
-        <tr><td>Bình</td><td>Pre-label Riêng 4, Riêng 5</td><td>Team-gold · QC2 · memo</td></tr>
+        <tr><td>Bình</td><td>Pre-label Riêng 4, Riêng 5</td><td>Team-gold · QC Riêng 6 · QC2 · memo</td></tr>
       </table>
     </div>
   </div>
@@ -106,22 +106,22 @@
 
 <!-- ===== Slide 3: đồng thuận v0 -> v1 ===== -->
 <section class="slide">
-  <div class="kicker">3 / 5 · Đồng thuận v0 → v1 (overlap clip …)</div>
-  <h1>… tăng từ … lên … sau khi áp dụng CR-…</h1>
+  <div class="kicker">3 / 5 · Đồng thuận v0 → v1 (overlap clip_086 · dat ↔ hung)</div>
+  <h1>Kappa lane.color tăng từ 0,00 lên 1,00 sau khi áp dụng CR-01</h1>
   <div class="box" style="flex:1">
     <table>
       <tr><th>Chỉ số (iaa_report.md)</th><th class="num">v0</th><th class="num">v1</th><th>Ngưỡng / đọc</th></tr>
-      <tr><td>F1 box/polygon (IoU ≥ 0.5)</td><td class="num">…</td><td class="num">…</td><td>…</td></tr>
-      <tr><td>Độ lệch polyline TB (px)</td><td class="num">…</td><td class="num">…</td><td>tốt ≤ 5 px, khớp ≤ 20 px</td></tr>
-      <tr><td>Kappa traffic_light.color</td><td class="num">…</td><td class="num">…</td><td>≥ 0.8 tốt · &lt; 0.6 sửa rule</td></tr>
-      <tr><td>Kappa lane.style</td><td class="num">…</td><td class="num">…</td><td>…</td></tr>
-      <tr><td>Kappa lane.color</td><td class="num">…</td><td class="num">…</td><td>…</td></tr>
-      <tr><td>Kappa traffic_sign.group</td><td class="num">…</td><td class="num">…</td><td>…</td></tr>
-      <tr><td>Krippendorff α (CI 95%)</td><td class="num">… [… ; …]</td><td class="num">… [… ; …]</td><td>≥ 0.800 tin · 0.667–0.800 thăm dò</td></tr>
-      <tr><td>ID switch (/100 track-frame)</td><td class="num">… (…)</td><td class="num">… (…)</td><td>…</td></tr>
-      <tr><td>Flicker</td><td class="num">…</td><td class="num">…</td><td>…</td></tr>
+      <tr><td>F1 box/polygon (IoU ≥ 0.5)</td><td class="num">0,86</td><td class="num">0,96</td><td>drivable + traffic_sign; F1 gộp mọi lớp 0,84 → 0,96</td></tr>
+      <tr><td>Độ lệch polyline TB (px)</td><td class="num">5,7</td><td class="num">5,1</td><td>tốt ≤ 5 px, khớp ≤ 20 px</td></tr>
+      <tr><td>Kappa traffic_light.color</td><td class="num">—</td><td class="num">—</td><td>≥ 0.8 tốt · &lt; 0.6 sửa rule</td></tr>
+      <tr><td>Kappa lane.style</td><td class="num">1,00</td><td class="num">1,00</td><td>tốt (86 cặp)</td></tr>
+      <tr><td>Kappa lane.color</td><td class="num">0,00</td><td class="num">1,00</td><td>cần sửa → tốt (86 cặp)</td></tr>
+      <tr><td>Kappa traffic_sign.group</td><td class="num">—</td><td class="num">—</td><td>0 cặp → 24 cặp cùng 1 giá trị</td></tr>
+      <tr><td>Krippendorff α lane.color (CI 95%)</td><td class="num">−0,402 [−0,513 ; −0,305]</td><td class="num">1,000 [1,000 ; 1,000]</td><td>≥ 0.800 tin · 0.667–0.800 thăm dò</td></tr>
+      <tr><td>ID switch (/100 track-frame)</td><td class="num">0 (0,00)</td><td class="num">0 (0,00)</td><td>234 → 298 track-frame khớp</td></tr>
+      <tr><td>Flicker</td><td class="num">0</td><td class="num">0</td><td>555 → 619 track-frame</td></tr>
     </table>
-    <p style="margin-top:10px">Chỉ số chưa đo được (nếu có) và lý do: …</p>
+    <p style="margin-top:10px">Chỉ số chưa đo được: kappa traffic_light.color (clip_086 không có đèn, 0 cặp); kappa traffic_sign.group (v1 cả 24 cặp đều prohibitory nên không xác định). Độ lệch polyline là TB có trọng số theo TP của lane + road_curb.</p>
   </div>
   <div class="footer"><span>Nhóm VIP01 · Day 20 Road/SVM</span><span>Nguồn: iaa_report.md</span></div>
 </section>
@@ -129,23 +129,23 @@
 <!-- ===== Slide 4: 2 edge case + CR ===== -->
 <section class="slide">
   <div class="kicker">4 / 5 · 2 ca khó + đề xuất (CR)</div>
-  <h1>… CR gửi · … đã duyệt · … chờ duyệt · … từ chối</h1>
+  <h1>3 CR gửi · 3 đã duyệt · 0 chờ duyệt · 0 từ chối</h1>
   <div class="cols">
     <div class="box">
-      <h2>EC-… · clip … frame … · R-…-…</h2>
-      <p><b>Ca:</b> …</p>
-      <p><b>Bất đồng v0:</b> …</p>
-      <p><b>Triage:</b> A / B / C</p>
-      <p><b>CR-…:</b> … → <b>trạng thái:</b> … (người duyệt: …)</p>
-      <p><b>Tác động:</b> … từ … → …</p>
+      <h2>EC-07 · clip_086 f0–f49 · R-AMB-2</h2>
+      <p><b>Ca:</b> vạch L1 ban đêm dưới đèn đường vàng: trắng hay vàng?</p>
+      <p><b>Bất đồng v0:</b> dat <code>white</code>, hung/ngoc <code>yellow</code> trên cả 50 frame; kappa dat↔hung 0,00</p>
+      <p><b>Triage:</b> B</p>
+      <p><b>CR-01:</b> màu theo QCVN 41 (phân làn cùng chiều = white, tim đường = yellow, mờ hẳn = other) → <b>trạng thái:</b> đã duyệt (người duyệt: Long, Coach cho nhóm tự duyệt)</p>
+      <p><b>Tác động:</b> kappa lane.color từ 0,00 → 1,00; α từ −0,402 → 1,000 (86 cặp)</p>
     </div>
     <div class="box">
-      <h2>EC-… · clip … frame … · R-…-…</h2>
-      <p><b>Ca:</b> …</p>
-      <p><b>Bất đồng v0:</b> …</p>
-      <p><b>Triage:</b> A / B / C</p>
-      <p><b>CR-…:</b> … → <b>trạng thái:</b> … (người duyệt: …)</p>
-      <p><b>Tác động:</b> … từ … → …</p>
+      <h2>EC-05 · clip_084 f20 · R-AMB-1</h2>
+      <p><b>Ca:</b> 3 biển khác group trên 1 cột (gộp hay tách) và bảng xanh gắn mặt tiền nhà trên clip_086</p>
+      <p><b>Bất đồng v0:</b> F1 traffic_sign dat↔hung 0,00 (0 TP, 29 FP), hung↔ngoc 0,29 (13 TP)</p>
+      <p><b>Triage:</b> B</p>
+      <p><b>CR-03:</b> tách box khi khác group và cạnh ngắn ≥ 12 px, không gán bảng mặt tiền → <b>trạng thái:</b> đã duyệt (người duyệt: Long, Coach cho nhóm tự duyệt)</p>
+      <p><b>Tác động:</b> F1 traffic_sign dat↔hung từ 0,00 → 0,91 (24 TP, 5 FP)</p>
     </div>
   </div>
   <div class="footer"><span>Nhóm VIP01 · Day 20 Road/SVM</span><span>Nguồn: edge_cases.csv, cr_form.csv, changelog.md</span></div>
