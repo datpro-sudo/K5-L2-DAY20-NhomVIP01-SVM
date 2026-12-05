@@ -1,0 +1,11 @@
+label_id,clip,frame,track_id,label,qc_code,severity,rule_id,ambiguous_pending,note
+L01,clip_198,0,0,traffic_sign,,,,no,"track #0 dau clip f0: bien bao dat nguong, 0 ung vien QCV (can xac nhan mat tren CVAT)"
+L02,clip_198,25,0,traffic_sign,,,,no,"track #0 giua clip f25: giu nguyen 1 ID, 0 ung vien QCV"
+L03,clip_198,0,1,road_curb,,,,no,"track #1 dau clip f0: bo via lien tuc, 0 QCV-21/24"
+L04,clip_198,41,1,road_curb,QCV-23,nhẹ,R-TRK-1,no,"check_tracks bao polyline #1 nhay 26.2 px tu f40 sang f41 (vuot nguong 10 px, muc nhe)"
+L05,clip_198,20,2,road_curb,,,,no,"track #2 giua clip f20: polyline on dinh, 0 ung vien QCV"
+L06,clip_198,10,3,road_curb,,,,no,"track #3 f10: polyline trong doan f0-f19, 0 ung vien QCV"
+L07,clip_198,30,4,road_curb,,,,no,"track #4 f30: polyline trong doan f0-f48, 0 ung vien QCV"
+L08,clip_198,20,5,drivable,QCV-23,nhẹ,R-TRK-1,no,"check_tracks bao polygon #5 nhay 40.3 px tu f19 sang f20 (vuot nguong 10 px, muc nhe)"
+L09,clip_198,45,6,traffic_sign,,,,no,"track #6 cuoi clip f45 (doan f40-f49): 0 ung vien QCV"
+L10,clip_198,45,7,traffic_sign,,,,no,"track #7 cuoi clip f45 (doan f40-f49): 0 ung vien QCV"
