@@ -76,17 +76,17 @@
 <!-- ===== Slide 2: quy trình và phân vai ===== -->
 <section class="slide">
   <div class="kicker">2 / 5 · Quy trình &amp; phân vai</div>
-  <h1>3 bản độc lập trên overlap, đổi vai kiểm chéo, … nhãn QC</h1>
+  <h1>3 bản độc lập trên overlap, đổi vai kiểm chéo, 70 nhãn QC</h1>
   <div class="cols">
     <div class="box">
       <h2>Quy trình</h2>
       <ul>
         <li>Guideline v0: 5 quy tắc bắt buộc + 3 ca mơ hồ (8 Rule ID), 5 lớp</li>
-        <li>Pre-label review trên Riêng 4</li>
+        <li>Pre-label review trên Riêng 4 (<code>clip_198</code>)</li>
         <li>Gán độc lập v0 (3 annotator, 50 frame)</li>
-        <li>IAA v0 → triage → … CR gửi, … CR duyệt</li>
-        <li>Gán v1 theo guideline v1 → team-gold</li>
-        <li>Phiếu QC 2: … nhãn / 7 clip → quyết định</li>
+        <li>IAA v0 → triage (7 ca) → 3 CR gửi, 3 CR duyệt</li>
+        <li>Gán v1 theo guideline v1 → team-gold (<code>clip_086</code>)</li>
+        <li>Phiếu QC 2: 70 nhãn / 7 clip → quyết định ↻ Rework</li>
       </ul>
     </div>
     <div class="box">
@@ -106,22 +106,21 @@
 
 <!-- ===== Slide 3: đồng thuận v0 -> v1 ===== -->
 <section class="slide">
-  <div class="kicker">3 / 5 · Đồng thuận v0 → v1 (overlap clip_086 · dat ↔ hung)</div>
-  <h1>Kappa lane.color tăng từ 0,00 lên 1,00 sau khi áp dụng CR-01</h1>
+  <div class="kicker">3 / 5 · Đồng thuận v0 → v1 (overlap clip_086 · 3 annotator: dat, hung, ngoc)</div>
+  <h1>α lane.color tăng 0,133 → 1,000 · F1 gộp tăng tới 0,85–0,96 sau CR</h1>
   <div class="box" style="flex:1">
     <table>
-      <tr><th>Chỉ số (iaa_report.md)</th><th class="num">v0</th><th class="num">v1</th><th>Ngưỡng / đọc</th></tr>
-      <tr><td>F1 box/polygon (IoU ≥ 0.5)</td><td class="num">0,86</td><td class="num">0,96</td><td>drivable + traffic_sign; F1 gộp mọi lớp 0,84 → 0,96</td></tr>
-      <tr><td>Độ lệch polyline TB (px)</td><td class="num">5,7</td><td class="num">5,1</td><td>tốt ≤ 5 px, khớp ≤ 20 px</td></tr>
-      <tr><td>Kappa traffic_light.color</td><td class="num">—</td><td class="num">—</td><td>≥ 0.8 tốt · &lt; 0.6 sửa rule</td></tr>
-      <tr><td>Kappa lane.style</td><td class="num">1,00</td><td class="num">1,00</td><td>tốt (86 cặp)</td></tr>
-      <tr><td>Kappa lane.color</td><td class="num">0,00</td><td class="num">1,00</td><td>cần sửa → tốt (86 cặp)</td></tr>
-      <tr><td>Kappa traffic_sign.group</td><td class="num">—</td><td class="num">—</td><td>0 cặp → 24 cặp cùng 1 giá trị</td></tr>
-      <tr><td>Krippendorff α lane.color (CI 95%)</td><td class="num">−0,402 [−0,513 ; −0,305]</td><td class="num">1,000 [1,000 ; 1,000]</td><td>≥ 0.800 tin · 0.667–0.800 thăm dò</td></tr>
-      <tr><td>ID switch (/100 track-frame)</td><td class="num">0 (0,00)</td><td class="num">0 (0,00)</td><td>234 → 298 track-frame khớp</td></tr>
-      <tr><td>Flicker</td><td class="num">0</td><td class="num">0</td><td>555 → 619 track-frame</td></tr>
+      <tr><th>Chỉ số (iaa_report.md · 3 annotator)</th><th class="num">v0</th><th class="num">v1</th><th>Ngưỡng / đọc</th></tr>
+      <tr><td>F1 gộp (micro): dat↔hung / dat↔ngoc / hung↔ngoc</td><td class="num">0,84 / 0,51 / 0,64</td><td class="num">0,96 / 0,85 / 0,90</td><td>tăng +0,12 đến +0,34 sau 3 CR</td></tr>
+      <tr><td>Độ lệch polyline lane TB (px · 3 cặp)</td><td class="num">4,4 – 6,8</td><td class="num">4,7 – 7,7</td><td>tốt ≤ 5 px, khớp ≤ 20 px</td></tr>
+      <tr><td>Kappa traffic_light.color</td><td class="num">—</td><td class="num">—</td><td>0 cặp (clip_086 không có đèn)</td></tr>
+      <tr><td>Kappa lane.style (3 cặp)</td><td class="num">1,00</td><td class="num">1,00</td><td>tốt ≥ 0,8 (79–86 cặp)</td></tr>
+      <tr><td>Kappa lane.color (dat↔hung / dat↔ngoc)</td><td class="num">0,00 / 0,00</td><td class="num">1,00 / 1,00</td><td>cần sửa → tốt (79–86 cặp)</td></tr>
+      <tr><td>Krippendorff α lane.color (CI 95% · 3 người)</td><td class="num">0,133 [0,032 ; 0,226]</td><td class="num">1,000 [1,000 ; 1,000]</td><td>không dùng → tin dùng (≥ 0,800)</td></tr>
+      <tr><td>ID switch (/100 track-frame · 3 cặp)</td><td class="num">0 (0,00)</td><td class="num">0 (0,00)</td><td>ổn định ID tuyệt đối cả 2 vòng</td></tr>
+      <tr><td>Flicker (tổng 3 annotator)</td><td class="num">0</td><td class="num">0</td><td>818 → 933 track-frame</td></tr>
     </table>
-    <p style="margin-top:10px">Chỉ số chưa đo được: kappa traffic_light.color (clip_086 không có đèn, 0 cặp); kappa traffic_sign.group (v1 cả 24 cặp đều prohibitory nên không xác định). Độ lệch polyline là TB có trọng số theo TP của lane + road_curb.</p>
+    <p style="margin-top:10px">Chỉ số chưa đo được: kappa traffic_light.color (0 cặp trên clip_086); kappa/α traffic_sign.group (v1 cả 29 đơn vị đều prohibitory nên không xác định, % thô 100,0%).</p>
   </div>
   <div class="footer"><span>Nhóm VIP01 · Day 20 Road/SVM</span><span>Nguồn: iaa_report.md</span></div>
 </section>
@@ -137,7 +136,7 @@
       <p><b>Bất đồng v0:</b> dat <code>white</code>, hung/ngoc <code>yellow</code> trên cả 50 frame; kappa dat↔hung 0,00</p>
       <p><b>Triage:</b> B</p>
       <p><b>CR-01:</b> màu theo QCVN 41 (phân làn cùng chiều = white, tim đường = yellow, mờ hẳn = other) → <b>trạng thái:</b> đã duyệt (người duyệt: Long, Coach cho nhóm tự duyệt)</p>
-      <p><b>Tác động:</b> kappa lane.color từ 0,00 → 1,00; α từ −0,402 → 1,000 (86 cặp)</p>
+      <p><b>Tác động:</b> kappa lane.color từ 0,00 → 1,00; α 3 người từ 0,133 → 1,000 (86 đơn vị)</p>
     </div>
     <div class="box">
       <h2>EC-05 · clip_084 f20 · R-AMB-1</h2>
@@ -145,7 +144,7 @@
       <p><b>Bất đồng v0:</b> F1 traffic_sign dat↔hung 0,00 (0 TP, 29 FP), hung↔ngoc 0,29 (13 TP)</p>
       <p><b>Triage:</b> B</p>
       <p><b>CR-03:</b> tách box khi khác group và cạnh ngắn ≥ 12 px, không gán bảng mặt tiền → <b>trạng thái:</b> đã duyệt (người duyệt: Long, Coach cho nhóm tự duyệt)</p>
-      <p><b>Tác động:</b> F1 traffic_sign dat↔hung từ 0,00 → 0,91 (24 TP, 5 FP)</p>
+      <p><b>Tác động:</b> F1 traffic_sign v1 đạt 0,91 (dat↔hung), 0,83 (hung↔ngoc), 0,74 (dat↔ngoc)</p>
     </div>
   </div>
   <div class="footer"><span>Nhóm VIP01 · Day 20 Road/SVM</span><span>Nguồn: edge_cases.csv, cr_form.csv, changelog.md</span></div>
@@ -155,21 +154,21 @@
 <section class="slide">
   <div class="kicker">5 / 5 · Quyết định &amp; bài học</div>
   <!-- Ghi đúng 1 quyết định, luôn icon + chữ: ✓ Release · ⏸ Hold · ↻ Rework (khớp decision.md / gold_report.md) -->
-  <div><span class="verdict">… …</span></div>
+  <div><span class="verdict" style="background:#fee2e2;color:#b91c1c;border-color:#b91c1c;">↻ Rework</span></div>
   <div class="cols">
     <div class="box">
       <h2>Căn cứ (gold_report.md, qc2_sheet.csv)</h2>
       <ul>
-        <li>Nhãn đã kiểm: … / 7 clip (ngưỡng ≥ 60)</li>
-        <li>Lỗi nặng hợp lệ: …</li>
-        <li>Lỗi chính: … = … % (ngưỡng 5%)</li>
-        <li>Ca ambiguous_pending: …</li>
-        <li>F1 v1 vs team-gold: dat …, hung …, ngoc … → điểm F1 TB … /15</li>
+        <li>Nhãn đã kiểm: <b>70 / 7 clip</b> bắt buộc (ngưỡng ≥ 60)</li>
+        <li>Lỗi nặng hợp lệ: <b>0</b></li>
+        <li>Lỗi chính: <b>9 / 70 = 12,9 %</b> (vượt ngưỡng 5 %)</li>
+        <li>Lỗi nhẹ: <b>6</b> · Ca ambiguous_pending: <b>1</b> (clip_092 H10)</li>
+        <li>F1 v1 vs team-gold: dat <b>0,96</b>, hung <b>1,00</b>, ngoc <b>0,90</b> → điểm F1 TB <b>15,0 / 15</b></li>
       </ul>
     </div>
     <div class="box">
       <h2>1 bài học</h2>
-      <p>…  (kèm số: vd. “quy tắc … làm kappa … tăng từ … lên …”)</p>
+      <p>Đo IAA sớm và chuẩn hóa quy tắc bằng CR tạo khác biệt trực tiếp: 3 CR giúp F1 gộp trên <code>clip_086</code> tăng từ <b>0,51–0,84</b> lên <b>0,85–0,96</b> và α <code>lane.color</code> tăng từ <b>0,133</b> lên <b>1,000</b>. Tuy nhiên, kiểm chéo <b>70 nhãn</b> trên cả 7 clip vẫn phát hiện <b>9 lỗi chính (12,9 %)</b> ở clip riêng (sai màu đèn <code>clip_002</code>, track 1-frame <code>clip_226</code>) — chứng tỏ IAA cao trên 1 clip overlap không thay thế được QC mẫu rộng trước khi Release.</p>
     </div>
   </div>
   <div class="footer"><span>Nhóm VIP01 · Day 20 Road/SVM</span><span>Nguồn: decision.md, gold_report.md</span></div>

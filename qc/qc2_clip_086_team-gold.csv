@@ -1,0 +1,11 @@
+label_id,clip,frame,track_id,label,qc_code,severity,rule_id,ambiguous_pending,note
+G01,clip_086,0,0,lane,,,,no,"team-gold #0 dau clip f0: vach L1 theo quy uoc QCVN 41 (CR-01 R-AMB-2), 0 QCV"
+G02,clip_086,49,0,lane,,,,no,"team-gold #0 cuoi clip f49: giu nguyen 1 ID suot 50 frame, 0 QCV-21/23"
+G03,clip_086,15,1,lane,,,,no,"team-gold #1 giua doan f0-f35: vach lan on dinh, 0 ung vien QCV"
+G04,clip_086,0,2,drivable,,,,no,"team-gold #2 dau clip f0: drivable direct xuyen gam xe theo CR-02 (R-AMB-3), 0 QCV"
+G05,clip_086,16,3,traffic_sign,,,,no,"team-gold #3 f16 (doan f14-f18): bien bao dat canh ngan >= 12 px theo R-TRK-4, 0 QCV"
+G06,clip_086,35,4,traffic_sign,,,,no,"team-gold #4 f35 (doan f26-f49): bien cam do prohibitory dung nhom theo CR-03 (R-AMB-1), 0 QCV"
+G07,clip_086,25,5,road_curb,,,,no,"team-gold #5 giua clip f25: polyline bam sat bo via, 0 QCV-23"
+G08,clip_086,30,6,road_curb,,,,no,"team-gold #6 f30 (doan f10-f49): bo via thu hai mo tu f10 khi dai >= 30 px (R-TRK-4), 0 QCV"
+G09,clip_086,25,7,drivable,,,,no,"team-gold #7 giua clip f25: drivable alternative lan cung chieu theo CR-02 (R-AMB-3), 0 QCV"
+G10,clip_086,49,7,drivable,,,,no,"team-gold #7 cuoi clip f49: polygon on dinh toi cuoi clip, 0 QCV-23"

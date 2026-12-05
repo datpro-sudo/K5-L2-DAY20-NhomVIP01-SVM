@@ -1,0 +1,71 @@
+label_id,clip,frame,track_id,label,qc_code,severity,rule_id,ambiguous_pending,note
+N01,clip_002,0,5,traffic_light,QC1-04,chính,R-LIGHT-1,no,sai thuoc tinh color=unknown nhung den sang do ro (mui ten trai do + so dem 60); do lien tuc f0-f36 -> can color=red ca track
+N02,clip_002,0,6,traffic_light,QC1-04,chính,R-LIGHT-1,no,sai thuoc tinh color=unknown nhung den dang do o f0-f3
+N03,clip_002,9,6,traffic_light,QC1-04,chính,R-LIGHT-1,no,sai thuoc tinh color=unknown nhung den xanh ro o f6-f15 -> doi red->green tai frame dau pha xanh
+N04,clip_002,20,6,traffic_light,QCV-24,chính,R-TRK-3,no,den chinh ra khoi khung tu ~f18 nhung box van giu toi f21 (chi con bong phu o mep) -> bat outside o frame dau tien bien mat
+N05,clip_002,0,4,lane,QC1-04,nhẹ,R-TRK-4,no,vach nam ben PHAI xe ego nhung position=L1 (trung L1 cua lane #1 ben trai) -> sua thanh R1
+N06,clip_002,20,1,lane,,,,no,vach dut trang ben trai lan ego: L1/dashed/white/single dung
+N07,clip_002,10,0,road_curb,,,,no,nam dung mep bo via dai phan cach; kiem them f5/f15/f21 deu khop
+N08,clip_002,20,2,drivable,QCV-23,nhẹ,R-TRK-1,no,nhay 38.7 px f19->f20: ve lai polygon moi frame (13->11 dinh) thay vi noi suy
+N09,clip_002,17,3,drivable,QCV-23,nhẹ,R-TRK-1,no,nhay 33.8 px f16->f17: ve lai polygon (10->8 dinh)
+N10,clip_002,45,3,drivable,,,,no,"bao dung lan ego phia truoc, khong lan xe"
+D01,clip_084,0,0,drivable,,,,no,"track #0 dau clip f0: drivable direct ve xuyen gam xe dung CR-02 (R-AMB-3), 0 ung vien QCV"
+D02,clip_084,2,1,lane,,,,no,"vach L1 solid/white/single f0-f3: da ket thuc dung tai f3 truoc vach sang duong (EC-06), 0 QCV-23"
+D03,clip_084,0,20,traffic_light,,,,no,"dau den do thu hai hop 15x30 px (>= 12 px, da bo bang dem nguoc EC-03), giu color=red f0-f11 dung R-LIGHT-1"
+D04,clip_084,10,12,traffic_sign,,,,no,"bien cam chieu cao hop 27x25 px (>= 12 px), tach rieng group=prohibitory dung CR-03, 0 QCV"
+D05,clip_084,25,6,traffic_light,,,,no,"den xanh giua clip hop 16.3x28.0 px (>= 12 px), giu 1 ID suot f0-f49, 0 flicker (QCV-22=0)"
+D06,clip_084,25,13,traffic_sign,,,,no,"bien chi dan xanh BRT hop 23.2x34.8 px (>= 12 px), tach rieng group=information dung CR-03"
+D07,clip_084,30,4,road_curb,,,,no,"bo via ben trai dai ~285 px (>= 30 px), bam mep on dinh f22-f49, 0 ung vien QCV"
+D08,clip_084,35,14,traffic_sign,,,,no,"bien phu hop 50.1x15.1 px (canh ngan >= 12 px), mo track tu f20 va tach group=supplementary dung CR-03"
+D09,clip_084,45,9,traffic_light,,,,no,"den do mep phai 18x20 px: ung vien QCV-21 nhay 20 px f44->f45 xac nhan do xe tien vao nga tu, cung 1 den -> dat"
+D10,clip_084,45,21,drivable,,,,no,"lan cung chieu ben trai area_type=alternative ve xuyen gam xe cuoi clip dung CR-02, 0 QCV"
+G01,clip_086,0,0,lane,,,,no,"team-gold #0 dau clip f0: vach L1 theo quy uoc QCVN 41 (CR-01 R-AMB-2), 0 QCV"
+G02,clip_086,49,0,lane,,,,no,"team-gold #0 cuoi clip f49: giu nguyen 1 ID suot 50 frame, 0 QCV-21/23"
+G03,clip_086,15,1,lane,,,,no,"team-gold #1 giua doan f0-f35: vach lan on dinh, 0 ung vien QCV"
+G04,clip_086,0,2,drivable,,,,no,"team-gold #2 dau clip f0: drivable direct xuyen gam xe theo CR-02 (R-AMB-3), 0 QCV"
+G05,clip_086,16,3,traffic_sign,,,,no,"team-gold #3 f16 (doan f14-f18): bien bao dat canh ngan >= 12 px theo R-TRK-4, 0 QCV"
+G06,clip_086,35,4,traffic_sign,,,,no,"team-gold #4 f35 (doan f26-f49): bien cam do prohibitory dung nhom theo CR-03 (R-AMB-1), 0 QCV"
+G07,clip_086,25,5,road_curb,,,,no,"team-gold #5 giua clip f25: polyline bam sat bo via, 0 QCV-23"
+G08,clip_086,30,6,road_curb,,,,no,"team-gold #6 f30 (doan f10-f49): bo via thu hai mo tu f10 khi dai >= 30 px (R-TRK-4), 0 QCV"
+G09,clip_086,25,7,drivable,,,,no,"team-gold #7 giua clip f25: drivable alternative lan cung chieu theo CR-02 (R-AMB-3), 0 QCV"
+G10,clip_086,49,7,drivable,,,,no,"team-gold #7 cuoi clip f49: polygon on dinh toi cuoi clip, 0 QCV-23"
+H01,clip_092,0,0,lane,,,,no,"vạch vàng kép bên trái làn ego: L1/solid/yellow/double đúng; polyline nằm trên vạch (kiểm thêm f12, f22)"
+H02,clip_092,25,1,lane,QCV-24,chính,R-TRK-4,no,track mở muộn: vạch trắng mép đảo phân cách đã dài ~200 px ở f23 (thấy từ ~f20) nhưng track #1 bắt đầu f25 → mở từ frame đầu tiên vạch dài ≥ 30 px
+H03,clip_092,37,1,lane,,,,no,nằm đúng vạch trắng liền dọc lan can dải phân cách; L1/solid/white/single đúng
+H04,clip_092,22,2,lane,,,,no,"vạch đứt trắng bên phải làn ego: R1/dashed/white/single đúng, polyline khớp vạch"
+H05,clip_092,43,2,lane,QCV-24,chính,R-TRK-3,no,"track kết thúc sớm ở f43 trong khi vẫn thấy 1 đoạn vạch đứt R1 ở f44–f49 (vd. quanh (660;670) f44, (720;705) f49), phần còn lại bị xe máy che → giữ track, bật occluded=1"
+H06,clip_092,25,3,road_curb,,,,no,"bám đúng mép bó vỉa vỉa hè phải; kiểm thêm f0, f49 đều khớp"
+H07,clip_092,0,4,traffic_sign,,,,no,"biển cấm đi ngược chiều: prohibitory đúng; hộp 12×12 px ôm sát biển, đạt ngưỡng 12 px của R-TRK-4 ngay từ f0"
+H08,clip_092,1,5,traffic_sign,,,,no,biển xanh tròn mũi tên: mandatory đúng; f0 cạnh ngắn ~11 px < 12 nên mở track từ f1 là đúng R-TRK-4
+H09,clip_092,46,6,traffic_light,QCV-24,chính,R-TRK-4,no,"track mở muộn: bóng đỏ rộng 6 px không đổi từ f41 đến f49 (bằng f46, khi hộp 13×24 px); ở f45 đèn đỏ rõ cùng kích thước → mở track từ ~f41, chậm nhất f45. color=red đúng"
+H10,clip_092,49,7,drivable,,,R-AMB-3,yes,"direct phủ từ L1 tới bó vỉa phải, gồm cả làn bên phải vạch R1 (#2); bản overlap clip_086 của Đạt/Hưng tách direct (làn ego) + alternative (làn cùng chiều) → chờ CR chốt quy ước direct/alternative"
+L01,clip_198,0,0,traffic_sign,,,,no,"track #0 dau clip f0: bien bao dat nguong, 0 ung vien QCV (can xac nhan mat tren CVAT)"
+L02,clip_198,25,0,traffic_sign,,,,no,"track #0 giua clip f25: giu nguyen 1 ID, 0 ung vien QCV"
+L03,clip_198,0,1,road_curb,,,,no,"track #1 dau clip f0: bo via lien tuc, 0 QCV-21/24"
+L04,clip_198,41,1,road_curb,QCV-23,nhẹ,R-TRK-1,no,"check_tracks bao polyline #1 nhay 26.2 px tu f40 sang f41 (vuot nguong 10 px, muc nhe)"
+L05,clip_198,20,2,road_curb,,,,no,"track #2 giua clip f20: polyline on dinh, 0 ung vien QCV"
+L06,clip_198,10,3,road_curb,,,,no,"track #3 f10: polyline trong doan f0-f19, 0 ung vien QCV"
+L07,clip_198,30,4,road_curb,,,,no,"track #4 f30: polyline trong doan f0-f48, 0 ung vien QCV"
+L08,clip_198,20,5,drivable,QCV-23,nhẹ,R-TRK-1,no,"check_tracks bao polygon #5 nhay 40.3 px tu f19 sang f20 (vuot nguong 10 px, muc nhe)"
+L09,clip_198,45,6,traffic_sign,,,,no,track #6 cuoi clip f45 (doan f40-f49): 0 ung vien QCV
+L10,clip_198,45,7,traffic_sign,,,,no,track #7 cuoi clip f45 (doan f40-f49): 0 ung vien QCV
+L11,clip_226,0,0,road_curb,,,,no,"track #0 dau clip f0 (doan f0-f34): polyline on dinh, 0 ung vien QCV"
+L12,clip_226,15,1,road_curb,,,,no,"track #1 f15 (doan f0-f34): polyline on dinh, 0 ung vien QCV"
+L13,clip_226,0,2,lane,,,,no,track #2 dau clip f0 (doan f0-f48): 0 ung vien QCV-21/22/23
+L14,clip_226,30,2,lane,,,,no,"track #2 giua-cuoi clip f30: giu 1 ID, 0 ung vien QCV"
+L15,clip_226,15,3,lane,,,,no,track #3 f15 (doan f0-f34): 0 ung vien QCV
+L16,clip_226,18,4,drivable,QCV-23,nhẹ,R-TRK-1,no,"check_tracks bao polygon #4 nhay 47.3 px tu f17 sang f18 (vuot nguong 10 px, muc nhe)"
+L17,clip_226,25,5,traffic_sign,,,,no,track #5 giua clip f25 (doan f18-f34): 0 ung vien QCV
+L18,clip_226,35,6,traffic_sign,,,,no,track #6 f35 (doan f18-f49): 0 ung vien QCV
+L19,clip_226,49,7,road_curb,QCV-24,chính,R-TRK-3,no,check_tracks bao track #7 chi co 1 frame duy nhat tai f49 (< 3 frame): nhan rac hoac mo track o frame cuoi
+L20,clip_226,49,8,lane,QCV-24,chính,R-TRK-3,no,check_tracks bao track #8 chi co 1 frame duy nhat tai f49 (< 3 frame): nhan rac hoac mo track o frame cuoi
+B01,clip_421,0,0,traffic_sign,,,,no,"bien hieu lenh mui ten xanh le phai: mandatory dung, hop 34x30 px (>=12 px) om sat bien"
+B02,clip_421,49,0,traffic_sign,,,,no,"track #0 giu nguyen ID toi f49, hop 34x30 px khop vi tri bien, 0 nhay (QCV-23=0)"
+B03,clip_421,0,1,traffic_sign,,,,no,"cum 3 tam bien chi dan xanh tren cau vuot: information dung, hop 236x106 px om sat cum (luu y R-AMB-1 gop 1 box)"
+B04,clip_421,25,1,traffic_sign,,,,no,"track #1 on dinh o giua clip f25, hop 236x106 px khop khung bien, khong tach ID"
+B05,clip_421,0,2,traffic_sign,,,,no,"bien cam vien do le phai (ngay tren #0): prohibitory dung, hop 29x26 px (>=12 px) om sat bien"
+B06,clip_421,49,2,traffic_sign,,,,no,"track #2 giu 1 ID suot f0-f49, hop 29x26 px khop bien o cuoi clip, 0 QCV"
+B07,clip_421,0,3,road_curb,,,,no,"bo via do-trang ben trai: polyline 8 diem bam sat mep bo via, dung truoc xe may che khuat"
+B08,clip_421,25,3,road_curb,,,,no,"track #3 bam sat mep bo via o f25, giu 1 ID va do muot 0 QCV-23"
+B09,clip_421,0,4,drivable,,,,no,"mat duong nhua chinh truoc xe ego: area_type=direct dung, polygon 15 diem gio han giua xe may trai va o to phai (R-AMB-3)"
+B10,clip_421,49,4,drivable,,,,no,"track #4 giu on dinh toi f49 (xe dung den do/ket xe), khong lech ranh gioi mat duong, 0 QCV"
