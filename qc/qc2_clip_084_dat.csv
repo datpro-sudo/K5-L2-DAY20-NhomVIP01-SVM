@@ -1,0 +1,11 @@
+label_id,clip,frame,track_id,label,qc_code,severity,rule_id,ambiguous_pending,note
+D01,clip_084,0,0,drivable,,,,no,"track #0 dau clip f0: drivable direct ve xuyen gam xe dung CR-02 (R-AMB-3), 0 ung vien QCV"
+D02,clip_084,4,1,lane,QCV-23,nhẹ,R-TRK-1,no,"polyline #1 nhay 14.7 px tu f3 sang f4 (> 10 px) khi ve lan sang vach di bo (EC-06)"
+D03,clip_084,0,20,traffic_light,QCV-24,chính,R-TRK-4,no,"bang dem nguoc LED do hop 10.0x14.1 px canh ngan < 12 px va khong phai dau den tin hieu (EC-03, vi pham R-TRK-4)"
+D04,clip_084,10,12,traffic_sign,,,,no,"bien cam chieu cao hop 27x25 px (>= 12 px), tach rieng group=prohibitory dung CR-03, 0 QCV"
+D05,clip_084,25,6,traffic_light,,,,no,"den xanh giua clip hop 16.3x28.0 px (>= 12 px), giu 1 ID suot f0-f49, 0 flicker (QCV-22=0)"
+D06,clip_084,25,13,traffic_sign,,,,no,"bien chi dan xanh BRT hop 23.2x34.8 px (>= 12 px), tach rieng group=information dung CR-03"
+D07,clip_084,30,4,road_curb,,,,no,"bo via ben trai dai ~285 px (>= 30 px), bam mep on dinh f22-f49, 0 ung vien QCV"
+D08,clip_084,35,14,traffic_sign,,,,no,"bien phu hop 50.1x15.1 px (canh ngan >= 12 px), mo track tu f20 va tach group=supplementary dung CR-03"
+D09,clip_084,45,9,traffic_light,,,,no,"den do mep phai 18x20 px: ung vien QCV-21 nhay 20 px f44->f45 xac nhan do xe tien vao nga tu, cung 1 den -> dat"
+D10,clip_084,45,23,drivable,,,,no,"lan cung chieu ben trai area_type=alternative ve xuyen gam xe cuoi clip dung CR-02, 0 QCV"
